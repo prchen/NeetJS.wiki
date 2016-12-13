@@ -3,8 +3,7 @@
 * **NeetJS是一个JavaScript库。**
 * **NeetJS是一个轻量级前端MVC框架。**
 * **NeetJS以jQuery插件的形式工作。**
-* **NeetJS可以实现数据到页面的绑定。**
-* **NeetJS可以大幅降低在前端渲染界面的难度。**
+* **NeetJS主要用于前端生成页面及前端组件的模块化开发。**
 * **NeetJS很容易学习。**
 
 ---
@@ -73,6 +72,10 @@ $(function () {
 在本部分教程中您将学会：
 * 如何在自己的页面中使用NeetJS。
 * NeetJS有哪些基础的功能以及怎样使用它们。
+
+概念定义：
+* 渲染属性：指附在html标签上，对NeetJS框架有特殊意义的属性。
+* 渲染函数：指可以被JS代码调用，让NeetJS框架生成html代码的函数。
 
 ---
 
@@ -245,15 +248,189 @@ $(function () {
 
 #### nt-attr
 
+nt-attr可以用于将变量/运算结果作为赋值给元素的属性，有两种写法：
+
+```html
+<div nt-class="org-neetjs-demo-hello">
+<div nt-body>
+    <!-- only support single attr -->
+    <img nt-attr="'src', '/img/avatar/' + userId + '.png'"/>
+    <!-- support multiple attrs -->
+    <img nt-attr="{'src': '/img/profile/' + userId + '.png', 'class': imgClass}"/>
+</div>
+</div>
+<script type="text/javascript">
+$(function () {
+    $.neetjs.loadFromBody();
+    $('body').ntInject({
+        'class': 'org-neetjs-demo-hello',
+        'data': {'userId': '1001', 'imgClass': 'aCssClass'}
+    });
+});
+</script>
+```
+
+其结果将是：
+
+```html
+...
+<body>
+    <img src="/img/avatar/1001.png" />
+    <img src="/img/profile/1001.png" class="aCssClass"/>
+</body>
+...
+```
+
+***TODO: Add Example***
+
 ---
 
 ### 控制流
 
+正如绝大部分编程语言和模板引擎一样，NeetJS也支持“判断”和“循环”这两种控制流。
+
 #### nt-if & nt-elseif & nt-else
+
+这三种渲染属性可以根据变量/运算结果来判断是否显示/删除属性所在的元素：
+
+```html
+<div nt-class="org-neetjs-demo-hello">
+<div nt-body>
+    <p nt-if="hour <= 12">Good morning</p>
+    <p nt-elseif="hour <= 18">Good afternoon</p>
+    <p nt-else>Good evening</p>
+</div>
+</div>
+<script type="text/javascript">
+$(function () {
+    $.neetjs.loadFromBody();
+    $('body').ntInject({
+        'class': 'org-neetjs-demo-hello',
+        'data': {'hour': new Date().getHours()}
+    });
+});
+</script>
+```
+
+假设现在是上午10点，那么结果将是：
+
+```html
+...
+<body>
+    <p>Good morning</p>
+</body>
+...
+```
+
+***TODO: Add Example***
 
 #### nt-repeat
 
+nt-repeat可以用于循环生成相同HTML结构的内容，它支持两种语法：
 
+```html
+<p nt-repeat="variable as key : value"></p>
+<p nt-repeat="variable as value"></p>
+```
+
+其中，variable是要遍历的变量，key是遍历中对象属性名/数组角标（第二种语法中忽略了key），value是遍历中每项元素的值。nt-repeat的结构类似于编程语言中的以下代码结构：
+
+JavaScript:
+```javascript
+var variable = [...];
+for (var key in variable) {
+    var value = variable[key];
+    ...
+}
+```
+
+Java:
+```java
+Map<String, Object> variable = ...;
+for (String key : variable.keySet()) {
+    Object value = variable.get(key);
+    ...
+}
+```
+
+PHP:
+```php
+$variable = [...];
+foreach ($variable as $key => $value) {
+    ...
+}
+```
+
+以下是一个简单的例子：
+
+```html
+<div nt-class="org-neetjs-demo-hello">
+<div nt-body>
+    <table>
+        <thead>
+            <tr><th>Seq.</th><th>Name</th><th>Tel.</th></tr>
+        </thead>
+        <tbody>
+            <tr nt-repeat="staffs as idx : row">
+                <td nt-html="idx"></td>
+                <td nt-html="row.name"></td>
+                <td nt-html="row.tel"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</div>
+<script type="text/javascript">
+$(function () {
+    $.neetjs.loadFromBody();
+    $('body').ntInject({
+        'class': 'org-neetjs-demo-hello',
+        'data': {'staffs': [
+            {'name': 'Staff A', 'tel': '11111111'},
+            {'name': 'Staff B', 'tel': '11112222'}
+        ]}
+    });
+});
+</script>
+```
+
+那么结果将是：
+
+```html
+...
+<body>
+    <table>
+        <thead>
+            <tr><th>Seq.</th><th>Name</th><th>Tel.</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Staff A</td>
+                <td>11111111</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Staff B</td>
+                <td>11112222</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+...
+```
+
+***TODO: Add Example***
+
+此外，我们还在实例系统中准备了更多例子：
+
+***TODO: Add Example for 'obj as key : value'***
+
+***TODO: Add Example for 'arr as key : value'***
+
+***TODO: Add Example for 'obj as value'***
+
+***TODO: Add Example for 'arr as value'***
 
 ---
 
@@ -261,8 +438,8 @@ $(function () {
 
 在本部分教程中您将学会：
 * 如何控制类所依赖的html头部资源。
-* NeetJS有哪些进阶的渲染指令及如何使用它们。
-* 如何组合使用多种渲染指令。
+* NeetJS有哪些进阶的渲染属性及如何使用它们。
+* 如何组合使用多种渲染属性。
 * 如何自定义NeetJS类装载器实现类的自动加载。
 * 如何借助AJAX进行页面的动态更新。
 
@@ -270,30 +447,170 @@ $(function () {
 
 ### nt-head详解
 
+在教程一开始的地方，我们提到了nt-head可以用于指定需要被加载到head标签的资源，例如，某个类需要引入若干项资源：
+
+```html
+<div nt-class="org-neetjs-demo-hello">
+<div nt-head>
+    <link rel="stylesheet" type="text/css" href="/res/bootstrap.min.css" />
+    <script type="text/javascript" src="/res/jquery.min.js"></script>
+    <script type="text/javascript" src="/res/bootstrap.min.js"></script>
+</div>
+<div nt-body>
+    ...
+</div>
+</div>
+```
+
+当类被**加载**时，NeetJS会将类中nt-head下所有资源加载到head标签中：
+
+```html
+<html>
+<head>
+    <link rel="stylesheet" type="text/css" href="/res/bootstrap.min.css" />
+    <script type="text/javascript" src="/res/jquery.min.js"></script>
+    <script type="text/javascript" src="/res/bootstrap.min.js"></script>
+</head>
+<body>
+    ...
+</body>
+</html>
+```
+
+为了避免同一个资源被重复加载，在编写nt-head中资源时，可以用“nt-resource-id”为资源附上一个资源标识符，NeetJS在加载类时便不会把相同标识符的资源加载到head中，即使它们并不完全相同。
+
+NeetJS类定义：
+
+```html
+<div nt-class="org-neetjs-demo-hello">
+<div nt-head>
+    <link rel="stylesheet" type="text/css" href="/res/bootstrap.min.css" />
+    <script type="text/javascript" src="/res/jquery.min.js" nt-resource-id="jquery1"></script>
+    <script type="text/javascript" src="/res/bootstrap.min.js"></script>
+</div>
+<div nt-body>
+    ...
+</div>
+</div>
+<div nt-class="org-neetjs-demo-hello2">
+<div nt-head>
+    <script type="text/javascript" src="/javascript/jquery.js" nt-resource-id="jquery1"></script>
+</div>
+<div nt-body>
+    ...
+</div>
+</div>
+```
+
+加载后的结果（hello2中的jquery没有被加载）：
+
+```html
+<html>
+<head>
+    <link rel="stylesheet" type="text/css" href="/res/bootstrap.min.css" />
+    <script type="text/javascript" src="/res/jquery.min.js" nt-resource-id="jquery1"></script>
+    <script type="text/javascript" src="/res/bootstrap.min.js"></script>
+</head>
+<body>
+    ...
+</body>
+</html>
+```
+
 ---
 
-### 输出运算得到的结果
-
----
 
 ### 引入其他类
 
-#### nt-replace
-#### nt-inject
-#### nt-prepend
-#### nt-append
-#### nt-before
-#### nt-after
+您可以使用和渲染函数所对应的六种渲染属性，在一个类中引入其它的类，它们的关系如下：
+```html
+<p nt-replace="{...}"></p><!-- use $(this).ntReplace({...}) -->
+<p  nt-inject="{...}"></p><!-- use $(this).ntInject({...})  -->
+<p nt-prepend="{...}"></p><!-- use $(this).ntPrepend({...}) -->
+<p  nt-append="{...}"></p><!-- use $(this).ntAppend({...})  -->
+<p  nt-before="{...}"></p><!-- use $(this).ntBefore({...})  -->
+<p   nt-after="{...}"></p><!-- use $(this).ntAfter({...})   -->
+```
 
 ---
 
-### 其他nt-*属性及其功能
-
----
+### 其他渲染属性
 
 #### nt-eval
 
+nt-eval的功能是在程序上下文中执行一段纯JavaScript代码，当NeetJS渲染到带有nt-eval属性的标签时，便会将该属性的值作为JavaScript代码直接执行，此外，这段代码中的“this”指针将代表该元素本身。
+
+
+nt-eval可以说是功能最强大的一个渲染属性，任何其它渲染属性的功能都能用nt-eval实现，但我们并不建议您在nt-eval中执行过度复杂的代码，因为这会降低您代码的可维护性。nt-eval的主要用途有两种：
+* 通过this指针对本元素做一些数据操作，比如绑定事件、调用第三方库等。
+* 更改上下文中变量的值。
+
+包含两种主要用途的例子：
+
+```html
+<div nt-class="org-neetjs-demo-hello">
+<div nt-body>
+    <h1 nt-eval="var myName = 'Chen'; var color = '#F00';">Hello</h1>
+    <p nt-eval="$(this).css({'color': color});">
+        My name is <span nt-html="myName"></span>.
+    </p>
+</div>
+</div>
+<script type="text/javascript">
+$(function () {
+    $.neetjs.loadFromBody();
+    $('body').ntInject({'class': 'org-neetjs-demo-hello'});
+});
+</script>
+```
+
+结果将是：
+
+```html
+...
+<body>
+    <h1>Hello</h1>
+    <p style="color: #F00">
+        My name is <span>Chen</span>.
+    </p>
+</body>
+...
+```
+
+***TODO: Add Example***
+
 #### nt-remove
+
+nt-remove的功能很简单，NeetJS在渲染处理完带有nt-remove属性的标签后，会移除这一标签，nt-remove属性一般与nt-eval属性一起使用，在执行代码后移除无用的标签：
+
+```html
+<div nt-class="org-neetjs-demo-hello">
+<div nt-body>
+    <p>Before</p>
+    <p nt-eval="console.log('debug');" nt-remove></p>
+    <p>After</p>
+</div>
+</div>
+<script type="text/javascript">
+$(function () {
+    $.neetjs.loadFromBody();
+    $('body').ntInject({'class': 'org-neetjs-demo-hello'});
+});
+</script>
+```
+
+结果将是：
+
+```html
+...
+<body>
+    <p>Before</p>
+    <p>After</p>
+</body>
+...
+```
+
+***TODO: Add Example***
 
 ---
 
@@ -306,6 +623,8 @@ $(function () {
 ---
 
 ### 与AJAX结合
+
+教程中大部分例子都是使用静态的数据直接进行页面渲染，然而实际的开发中，“动态生成页面”的这一需求往往是伴随着“动态更新数据”的。本节将给出一个使用AJAX获取数据的例子：
 
 ---
 
