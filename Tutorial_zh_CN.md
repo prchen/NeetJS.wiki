@@ -61,7 +61,7 @@ $(function () {
 ...
 ```
 
-[亲自试一下](https://neetjs.github.io/demo.html?case=tutorial_case_0)
+[亲自试一下](https://neetjs.github.io/demo/#tutorial_case_0)
 
 在实例演示系统中，您将可以修改代码并点击“Submit Code”按钮来查看修改后的效果。
 
@@ -137,7 +137,7 @@ $(function () {
 ...
 ```
 
-[亲自试一下](https://neetjs.github.io/demo.html?case=tutorial_case_1)
+[亲自试一下](https://neetjs.github.io/demo/#tutorial_case_1)
 
 NeetJS是通过“类”的方式来组织模块的，您也可以将NeetJS的“类”理解为MVC框架中的“视图”或是大部分模板引擎中“模板”的概念。一个NeetJS类的结构如下：
 ```html
@@ -244,7 +244,7 @@ $(function () {
 ...
 ```
 
-***TODO: Add Example***
+[亲自试一下](https://neetjs.github.io/demo/#tutorial_case_nt_html)
 
 #### nt-attr
 
@@ -254,9 +254,9 @@ nt-attr可以用于将变量/运算结果作为赋值给元素的属性，有两
 <div nt-class="org-neetjs-demo-hello">
 <div nt-body>
     <!-- only support single attr -->
-    <img nt-attr="'src', '/img/avatar/' + userId + '.png'"/>
+    <img nt-attr="'src', '/demo/img/avatar/' + userId + '.png'"/>
     <!-- support multiple attrs -->
-    <img nt-attr="{'src': '/img/profile/' + userId + '.png', 'class': imgClass}"/>
+    <img nt-attr="{'src': '/demo/img/profile/' + userId + '.png', 'class': imgClass}"/>
 </div>
 </div>
 <script type="text/javascript">
@@ -275,13 +275,13 @@ $(function () {
 ```html
 ...
 <body>
-    <img src="/img/avatar/1001.png" />
-    <img src="/img/profile/1001.png" class="aCssClass"/>
+    <img src="/demo/img/avatar/1001.png" />
+    <img src="/demo/img/profile/1001.png" class="aCssClass"/>
 </body>
 ...
 ```
 
-***TODO: Add Example***
+[亲自试一下](https://neetjs.github.io/demo/#tutorial_case_nt_attr)
 
 ---
 
@@ -322,7 +322,7 @@ $(function () {
 ...
 ```
 
-***TODO: Add Example***
+[亲自试一下](https://neetjs.github.io/demo/#tutorial_case_nt_if)
 
 #### nt-repeat
 
@@ -420,7 +420,7 @@ $(function () {
 ...
 ```
 
-***TODO: Add Example***
+[亲自试一下](https://neetjs.github.io/demo/#tutorial_case_nt_repeat_0)
 
 此外，我们还在实例系统中准备了更多例子：
 
@@ -532,6 +532,18 @@ NeetJS类定义：
 <p   nt-after="{...}"></p><!-- use $(this).ntAfter({...})   -->
 ```
 
+***TODO: Add Example for replace***
+
+***TODO: Add Example for inject***
+
+***TODO: Add Example for prepend***
+
+***TODO: Add Example for append***
+
+***TODO: Add Example for before***
+
+***TODO: Add Example for after***
+
 ---
 
 ### 其他渲染属性
@@ -550,8 +562,8 @@ nt-eval可以说是功能最强大的一个渲染属性，任何其它渲染属�
 ```html
 <div nt-class="org-neetjs-demo-hello">
 <div nt-body>
-    <h1 nt-eval="var myName = 'Chen'; var color = '#F00';">Hello</h1>
-    <p nt-eval="$(this).css({'color': color});">
+    <h1 nt-eval="myName = 'Chen'; myColor = '#F00';">Hello</h1>
+    <p nt-eval="$(this).css({'color': myColor});">
         My name is <span nt-html="myName"></span>.
     </p>
 </div>
@@ -577,7 +589,7 @@ $(function () {
 ...
 ```
 
-***TODO: Add Example***
+[亲自试一下](https://neetjs.github.io/demo/#tutorial_case_nt_eval)
 
 #### nt-remove
 
