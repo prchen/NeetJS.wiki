@@ -424,13 +424,13 @@ $(function () {
 
 此外，我们还在实例系统中准备了更多例子：
 
-***TODO: Add Example for 'obj as key : value'***
+[以“as key : value”方式遍历对象](https://neetjs.github.io/demo/#tutorial_case_nt_repeat_1)
 
-***TODO: Add Example for 'arr as key : value'***
+[以“as key : value”方式遍历数组](https://neetjs.github.io/demo/#tutorial_case_nt_repeat_0)
 
-***TODO: Add Example for 'obj as value'***
+[以“as value”方式遍历对象](https://neetjs.github.io/demo/#tutorial_case_nt_repeat_2)
 
-***TODO: Add Example for 'arr as value'***
+[以“as value”方式遍历数组](https://neetjs.github.io/demo/#tutorial_case_nt_repeat_3)
 
 ---
 
@@ -532,6 +532,8 @@ NeetJS类定义：
 <p   nt-after="{...}"></p><!-- use $(this).ntAfter({...})   -->
 ```
 
+To be continue...
+
 ***TODO: Add Example for replace***
 
 ***TODO: Add Example for inject***
@@ -628,9 +630,13 @@ $(function () {
 
 ### 组合指令
 
+To be continue...
+
 ---
 
-### 类装载器（ClasLoader）
+### 类装载器（ClassLoader）
+
+To be continue...
 
 ---
 
@@ -638,6 +644,4 @@ $(function () {
 
 教程中大部分例子都是使用静态的数据直接进行页面渲染，然而实际的开发中，“动态生成页面”的这一需求往往是伴随着“动态更新数据”的。本节将给出一个使用AJAX获取数据的例子：
 
----
-
-## 结束语
+To be continue...
